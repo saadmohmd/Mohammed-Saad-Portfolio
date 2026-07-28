@@ -757,7 +757,7 @@
                             </div>
                         </div>
                         <div class="project-actions">
-                            <button type="button" class="btn-card btn-outline" id="openGenieShowcaseBtn">View Project &rarr;</button>
+                            <button type="button" class="btn-card btn-outline">View Project</button>
                         </div>
                     </article>
 
@@ -1081,59 +1081,7 @@
             </div>
         </section>
 
-        <!-- AI Product Genie Showcase Modal -->
-        <div class="project-modal" id="genieShowcaseModal" aria-hidden="true" role="dialog" aria-labelledby="genieModalTitle">
-            <div class="modal-backdrop" id="closeGenieShowcaseBackdrop"></div>
-            <div class="modal-container">
-                <div class="modal-header">
-                    <div class="modal-title-group">
-                        <h3 id="genieModalTitle">AI Product Genie</h3>
-                        <span class="modal-subtitle">E-commerce & SEO Automation Showcase</span>
-                    </div>
-                    <div class="modal-header-actions">
-                        <a href="https://ai-product-genie.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary btn-sm">
-                            Open Live <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
-                        <a href="https://github.com/saadmohmd/AI-Product-Genie.git" target="_blank" rel="noopener noreferrer" class="btn btn-outline btn-sm">
-                            View GitHub <svg xmlns="http://www.w3.org/2000/svg" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                        </a>
-                        <button type="button" class="modal-close-btn" id="closeGenieShowcaseBtn" aria-label="Close modal">
-                            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"></line><line x1="6" y1="6" x2="18" y2="18"></line></svg>
-                        </button>
-                    </div>
-                </div>
-                
-                <div class="modal-body">
-                    <!-- Live Preview Iframe Container -->
-                    <div class="iframe-container" id="genieIframeWrapper">
-                        <iframe id="genieIframe" src="about:blank" data-src="https://ai-product-genie.vercel.app/" title="AI Product Genie Live Preview" loading="lazy"></iframe>
-                        <div class="iframe-loader" id="genieIframeLoader">
-                            <div class="spinner"></div>
-                            <span>Loading Live Preview...</span>
-                        </div>
-                    </div>
 
-                    <!-- Fallback Container if iframe fails to load -->
-                    <div class="fallback-container" id="genieFallbackWrapper" style="display: none;">
-                        <div class="fallback-card">
-                            <div class="fallback-icon">
-                                <svg xmlns="http://www.w3.org/2000/svg" width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path><polyline points="15 3 21 3 21 9"></polyline><line x1="10" y1="14" x2="21" y2="3"></line></svg>
-                            </div>
-                            <h4>AI Product Genie</h4>
-                            <p>E-commerce & SEO Copy Automation Web Application</p>
-                            <div class="fallback-actions">
-                                <a href="https://ai-product-genie.vercel.app/" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
-                                    Open Live ↗
-                                </a>
-                                <a href="https://github.com/saadmohmd/AI-Product-Genie.git" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-                                    View GitHub ↗
-                                </a>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
     </main>
 
     <!-- Footer -->
