@@ -121,32 +121,37 @@ document.addEventListener('DOMContentLoaded', () => {
     const revealElements = document.querySelectorAll('.scroll-reveal');
     const timeline = document.querySelector('.timeline');
 
-    const revealObserver = new IntersectionObserver((entries, observer) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-                
-                // If it is the timeline container, we draw it as active
-                if (entry.target.classList.contains('experience-section') && timeline) {
-                    timeline.classList.add('active');
+    if ('IntersectionObserver' in window) {
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    
+                    if (entry.target.classList.contains('experience-section') && timeline) {
+                        timeline.classList.add('active');
+                    }
+                    
+                    observer.unobserve(entry.target);
                 }
-                
-                // Once revealed, we can unobserve if we don't want replay animations
-                observer.unobserve(entry.target);
+            });
+        }, {
+            root: null,
+            threshold: 0.01,
+            rootMargin: '0px 0px 100px 0px'
+        });
+
+        revealElements.forEach(element => {
+            revealObserver.observe(element);
+            // Immediately activate elements that are near top
+            const rect = element.getBoundingClientRect();
+            if (rect.top < window.innerHeight) {
+                element.classList.add('active');
             }
         });
-    }, {
-        root: null,
-        threshold: 0.01,
-        rootMargin: '0px 0px 50px 0px'
-    });
-
-    revealElements.forEach(element => revealObserver.observe(element));
-    
-    // Also explicitly observe the experience section to kickstart the timeline drawing
-    const experienceSection = document.getElementById('experience');
-    if (experienceSection) {
-        revealObserver.observe(experienceSection);
+    } else {
+        // Fallback if IntersectionObserver is not supported
+        revealElements.forEach(element => element.classList.add('active'));
+        if (timeline) timeline.classList.add('active');
     }
 
     // ==========================================================================
@@ -316,6 +321,8 @@ document.addEventListener('DOMContentLoaded', () => {
                 ripple.remove();
             }, 600);
         });
+    });
+
     // ==========================================================================
     // AI Product Genie Showcase Modal
     // ==========================================================================
